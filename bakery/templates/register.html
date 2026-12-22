@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Регистрация</h1>
+<form method="post" class="col-md-4">
+    <label class="form-label" for="name">Имя</label>
+    <input class="form-control mb-2" id="name" name="name" maxlength="50" value="{{ form['name'] }}" required>
+    <label class="form-label" for="phone">Номер телефона</label>
+    <input class="form-control mb-2" type="tel" id="phone" name="phone" maxlength="20" value="{{ form['phone'] }}" required>
+    <label class="form-label" for="password">Пароль (не короче 6 символов)</label>
+    <input class="form-control mb-3" type="password" id="password" name="password" required>
+    <button class="btn btn-warning">Зарегистрироваться</button>
+    <a class="btn btn-link" href="/login">Уже есть аккаунт</a>
+</form>
+{% endblock %}

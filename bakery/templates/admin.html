@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+{% set show_client = true %}
+<h1 class="mb-3">Товары</h1>
+<div class="table-responsive">
+    <table class="table table-bordered bg-white align-middle">
+        <tr><th>Название</th><th>Описание</th><th>Цена</th><th>Действия</th></tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ "%.2f"|format(product.price) }}</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary mb-1" href="/admin/edit/{{ product.id }}">Изменить</a>
+                <form method="post" action="/admin/delete/{{ product.id }}">
+                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<h2 class="h4 mt-4">Добавить товар</h2>
+<form method="post">
+    {% include "product_fields.html" %}
+    <button class="btn btn-warning">Добавить</button>
+</form>
+
+<h2 class="mt-5 mb-3">Все заказы</h2>
+{% for order in orders %}
+    {% include "order_card.html" %}
+{% else %}
+    <p>Заказов пока нет.</p>
+{% endfor %}
+{% endblock %}

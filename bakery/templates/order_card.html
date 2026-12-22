@@ -1,0 +1,29 @@
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between">
+        <span>Заказ №{{ order.id }} от {{ order.created_at }}</span>
+        <span class="badge text-bg-primary">{{ order.status }}</span>
+    </div>
+    <div class="card-body">
+        {# имя и телефон видят только работник и админ #}
+        {% if show_client %}
+            <p>{{ order.client_name }}, {{ order.phone }}</p>
+        {% endif %}
+        <ul>
+            {% for item in order.goods %}
+                <li>{{ item.name }}: {{ item.quantity }} шт. по {{ "%.2f"|format(item.price) }} руб.</li>
+            {% endfor %}
+        </ul>
+        <p class="fw-bold">Сумма: {{ "%.2f"|format(order.total) }} руб.</p>
+        {% if show_button %}
+        <form method="post" class="d-flex gap-2">
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+            <select class="form-select w-auto" name="status" aria-label="Статус заказа">
+                {% for status in statuses %}
+                    <option value="{{ status }}" {% if status == order.status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-success">Сохранить</button>
+        </form>
+        {% endif %}
+    </div>
+</div>

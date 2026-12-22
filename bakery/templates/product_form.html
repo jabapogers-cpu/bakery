@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Изменение товара</h1>
+<form method="post">
+    {% include "product_fields.html" %}
+    <button class="btn btn-warning">Сохранить</button>
+    <a class="btn btn-link" href="/admin">Отмена</a>
+</form>
+{% endblock %}

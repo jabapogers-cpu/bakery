@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Личный кабинет</h1>
+<form method="post" class="col-md-5 mb-5">
+    <label class="form-label" for="name">Имя</label>
+    <input class="form-control mb-2" id="name" name="name" maxlength="50" value="{{ form['name'] }}" required>
+    <label class="form-label" for="phone">Номер телефона</label>
+    <input class="form-control mb-3" type="tel" id="phone" name="phone" maxlength="20" value="{{ form['phone'] }}" required>
+    <button class="btn btn-warning">Сохранить</button>
+</form>
+
+<h2 class="mb-3">Мои заказы</h2>
+<p class="text-secondary">Обновите страницу, чтобы увидеть новый статус.</p>
+{% for order in orders %}
+    {% include "order_card.html" %}
+{% else %}
+    <p>Заказов пока нет. <a href="/">Выбрать выпечку</a></p>
+{% endfor %}
+{% endblock %}

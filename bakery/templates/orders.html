@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+{% set show_client = true %}
+{% set show_button = true %}
+<h1 class="mb-3">Заказы в работе</h1>
+{% for order in active %}
+    {% include "order_card.html" %}
+{% else %}
+    <p>Активных заказов нет.</p>
+{% endfor %}
+
+<h2 class="mt-5 mb-3">Выданные заказы</h2>
+{% for order in issued %}
+    {% include "order_card.html" %}
+{% else %}
+    <p>Пока ничего не выдано.</p>
+{% endfor %}
+{% endblock %}

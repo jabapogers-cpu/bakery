@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">{% if role == "worker" %}Вход для работника{% else %}Вход в админку{% endif %}</h1>
+<form method="post" class="col-md-4">
+    <label class="form-label" for="password">Пароль</label>
+    <input class="form-control mb-3" type="password" id="password" name="password" required>
+    <button class="btn btn-warning">Войти</button>
+</form>
+{% endblock %}

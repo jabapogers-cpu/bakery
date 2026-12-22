@@ -1,0 +1,13 @@
+<div class="mb-2">
+    <label class="form-label" for="name">Название</label>
+    <input class="form-control" id="name" name="name" maxlength="100" value="{{ form['name'] }}" required>
+</div>
+<div class="mb-2">
+    <label class="form-label" for="description">Описание</label>
+    <textarea class="form-control" id="description" name="description" maxlength="300" required>{{ form['description'] }}</textarea>
+</div>
+<div class="mb-3">
+    <label class="form-label" for="price">Цена, руб.</label>
+    <input class="form-control" type="number" min="0.01" max="100000" step="0.01"
+           id="price" name="price" value="{{ form['price'] }}" required>
+</div>

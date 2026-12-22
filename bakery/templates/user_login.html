@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Вход</h1>
+<form method="post" class="col-md-4">
+    <label class="form-label" for="phone">Номер телефона</label>
+    <input class="form-control mb-2" type="tel" id="phone" name="phone" required>
+    <label class="form-label" for="password">Пароль</label>
+    <input class="form-control mb-3" type="password" id="password" name="password" required>
+    <button class="btn btn-warning">Войти</button>
+    <a class="btn btn-link" href="/register">Регистрация</a>
+</form>
+{% endblock %}
