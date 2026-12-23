@@ -57,4 +57,16 @@
         </div>
     </div>
 </form>
+
+<div class="card mt-5">
+    <div class="card-header fw-bold">Где нас найти</div>
+    <div class="card-body">
+        {% if show_map %}
+            <img class="img-fluid rounded mb-2" src="/map" alt="Карта: где находится пекарня" width="650" height="300">
+        {% endif %}
+        <p class="mb-0">
+            <a href="https://yandex.ru/maps/?pt=56.050715,54.763763&z=16&l=map" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+        </p>
+    </div>
+</div>
 {% endblock %}

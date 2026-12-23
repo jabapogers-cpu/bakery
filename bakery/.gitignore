@@ -1,0 +1,6 @@
+.env
+bakery.db
+__pycache__/
+.idea/
+.pytest_cache/
+venv/

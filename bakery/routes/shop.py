@@ -3,7 +3,7 @@ from fastapi import Form, HTTPException, Request
 
 import checks
 import db
-from core import app, get_user, go_to, render
+from core import SETTINGS, app, get_user, go_to, render
 
 
 # собирает список выбранных товаров из словаря "id: количество"
@@ -47,8 +47,10 @@ def find_quantity_errors(quantities):
 # показывает главную страницу с корзиной
 def show_index(request: Request, quantities, errors):
     items = make_items(quantities)
+    show_map = True
     data = {"products": db.get_active_products(), "errors": errors,
-            "quantities": quantities, "items": items, "total": count_total(items)}
+            "quantities": quantities, "items": items, "total": count_total(items),
+            "show_map": show_map}
     return render(request, "index.html", data)
 
 

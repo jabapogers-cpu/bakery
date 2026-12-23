@@ -6,6 +6,7 @@ from core import app
 import routes.admin
 import routes.auth
 import routes.errors
+import routes.map
 import routes.shop
 import routes.users
 import routes.worker

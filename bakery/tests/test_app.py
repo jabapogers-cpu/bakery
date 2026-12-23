@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
 
+import core
 from app import app
 
 PHONE = "+7 999 123-45-67"
@@ -122,3 +123,10 @@ def test_admin_price_must_be_positive(client):
     client.post("/login/admin", data={"password": "112233"})
     data = {"name": "Тест", "description": "Описание", "price": "0"}
     assert "больше 0" in client.post("/admin", data=data).text
+
+
+# без ключа карта не показывается и /map отдает 404
+def test_map_hidden_without_key(client):
+    core.SETTINGS["YANDEX_MAPS_API_KEY"] = ""
+    assert "/map" not in client.get("/").text
+    assert client.get("/map").status_code == 404
