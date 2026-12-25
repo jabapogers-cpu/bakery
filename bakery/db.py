@@ -77,11 +77,11 @@ def init_db():
     connection.commit()
     connection.close()
 
-
+# список всех активных товаров
 def get_active_products():
     return select("SELECT * FROM products WHERE is_active = ? ORDER BY id", (1,))
 
-
+# Возвращает один активный товар
 def get_product(product_id):
     rows = select("SELECT * FROM products WHERE id = ? AND is_active = ?", (product_id, 1))
     if len(rows) == 0:
